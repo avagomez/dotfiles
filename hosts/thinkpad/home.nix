@@ -2,21 +2,9 @@
 
 {
   imports = [
-    ../../modules/linux/home
-    ../../modules/darwin/home
-    ../../modules/common/home
     inputs.stylix.homeManagerModules.stylix
-    # ../../modules/linux/stylix.nix
-    # ../../modules/linux/rofi.nix
-    # ../../modules/linux/hyprland.nix
-    # ../../modules/linux/waybar.nix
-    # ../../modules/linux/kitty.nix
-    # ../../modules/common/fish.nix
-    # ../../modules/common/starship.nix
-    # ../../modules/common/tmux.nix
-    # ../../modules/common/lf.nix
-    # ../../modules/common/neovim.nix
-    # ../../modules/common/zoxide.nix
+    ../../modules/linux/home
+    ../../modules/common/home
   ];
   home.username = "ava";
   home.homeDirectory = "/home/ava";

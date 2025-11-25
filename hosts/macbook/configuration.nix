@@ -1,12 +1,18 @@
-{ pkgs, lib, ... }: 
+{pkgs, lib, self, ... }: 
 {
+  imports = [
+    ./loginItems.nix
+  ];
   nixpkgs.config.allowUnfree = true;
-  environment.systemPackage = {
+  environment.systemPackages = with pkgs; [
     lf
     neovim
     neofetch
     iterm2
-  };
+    starship
+    yabai
+    skhd
+  ];
   homebrew = {
     enable = true;
     casks = [
@@ -30,10 +36,10 @@
 
   # Set Git commit hash for darwin-version
   system.configurationRevision = self.rev or self.dirtyRev or null;
-  # User account
+  system.primaryUser = "ava";
   users.users.ava = {
     home = "/Users/ava";
-    isNormalUser = true;
+    shell = pkgs.fish;
   };
   # Darwin state version 
   system.stateVersion = 6;

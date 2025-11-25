@@ -27,24 +27,29 @@
 
 
   outputs = { self, nixpkgs, nix-darwin, nix-homebrew, home-manager, ... }@inputs: {
+    
     # Thinkpad NixOS Configuration
     nixosConfigurations.thinkpad = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit inputs;};
       modules = [
-        ./hosts/thinkpad/configuration.nix
-	./modules/linux/nix
-	./modules/common/nix
-        inputs.home-manager.nixosModules.default
-	inputs.stylix.nixosModules.stylix
+        ./hosts/thinkpad/configuration.nix # Main config file
+	./modules/linux # Linux system modules ==========================================> | System modules and home-manager
+	./modules/common # Common system modules ========================================> | modules are stored in separate
+        inputs.home-manager.nixosModules.default # Home Manager                            | directories under modules/[platform]
+	inputs.stylix.nixosModules.stylix # Stylix                                         
       ];
     };
+
     # Macbook Darwin Configuration
     darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
+      specialArgs = {inherit self;};
       modules = [
-        ./hosts/macbook/configuration.nix
-	./modules/darwin/nix
-	./modules/common/nix
-	nix-homebrew.darwinModules.nix-homebrew 
+        ./hosts/macbook/configuration.nix # Main config file
+	./modules/darwin/system # Darwin system modules =================================> | System modules and home-manager
+	./modules/common/system # Common system modules =================================> | modules are stored in separate
+	home-manager.darwinModules.home-manager # Home Manager                             | directories under modules/[platform]
+        { home-manager.useGlobalPkgs = true; home-manager.useUserPackages = true; home-manager.users.ava = import ./hosts/macbook/home.nix;}
+        nix-homebrew.darwinModules.nix-homebrew # Nix Homebrew
 	{
 	  nix-homebrew = {
             enable = true;
@@ -53,6 +58,7 @@
 	    autoMigrate = true;
 	  };
 	}
+
       ];
     };
 
